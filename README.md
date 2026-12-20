@@ -39,7 +39,7 @@ Open the menu in game with **Right Shift**; HUD elements can be dragged anywhere
 The mod also replaces the Minecraft logo on the title screen with a CubeNova Client logo.
 
 ### FPS Boost
-On by default (switch it off in launcher **Settings**). Before each launch the launcher installs performance mods from Modrinth into the instance (Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, ModernFix; any that has no build for that Minecraft version is skipped) and starts Java with tuned garbage-collector flags. Your Minecraft video settings are not touched. Together with the mod's *Max Performance* module (VSync off, no FPS cap) this is the FPS boost.
+On by default (switch it off in launcher Settings, or set its strength in the mod: gear on the FPS Boost card). It is CubeNova's own implementation and downloads nothing. The mod culls far, small entities, caps how many particles may spawn per tick, drops to a low frame rate while the window is in the background, skips entity shadows, slows or freezes animated textures, and (on higher levels) skips clouds and rain/snow drawing; the launcher starts Java with tuned garbage-collector flags. Your Minecraft video settings are not touched. Together with the Max Performance module (VSync off, no FPS cap) this is the FPS boost.
 
 ### Custom capes
 Open **Capes** in the launcher and choose any image (JPG, PNG, WebP), then move/resize the box to pick the part you want. It is fitted to a cape texture automatically (a ready-made 64x32 cape PNG is used as is). The cape is stored on your computer only: nothing is uploaded and **only you** see it in game (with the CubeNova Client mod). Restart the game after changing it.
