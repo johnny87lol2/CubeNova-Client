@@ -54,6 +54,11 @@ public partial class MainWindow : Window
         core.SetVirtualHostNameToFolderMapping("app.cubenova", Paths.WebDir,
             CoreWebView2HostResourceAccessKind.Allow);
 
+        Directory.CreateDirectory(Paths.Instances);
+        // 截圖相簿的縮圖：https://shots.cubenova/<實例>/screenshots/<檔名>
+        core.SetVirtualHostNameToFolderMapping("shots.cubenova", Paths.Instances,
+            CoreWebView2HostResourceAccessKind.Allow);
+
         _bridge = new Bridge(this, Emit, running =>
         {
             if (Store.Current.HideLauncherOnPlay)

@@ -25,11 +25,11 @@ const I18N = {
     launch: "Play", stop: "Stop", starting: "Starting...", running: "Running",
     noInstance: "No instance yet", noInstanceSub: "Create an instance to start playing.",
     newInstance: "New instance", create: "Create", cancel: "Cancel", close: "Close", save: "Save", del: "Delete", folder: "Folder", manage: "Manage",
-    name: "Name", mcVersion: "Minecraft version", loader: "Loader", vanilla: "Vanilla", fabric: "Fabric", showSnaps: "Show snapshots",
+    name: "Name", mcVersion: "Minecraft version", loader: "Loader", vanilla: "Vanilla", fabric: "Fabric", forge: "Forge", showSnaps: "Show snapshots",
     console: "Console", noLogs: "Game output will appear here.",
     search: "Search...", installTo: "Install to", mods: "Mods", resourcepacks: "Resource packs", shaders: "Shaders",
     sortRel: "Relevance", sortDl: "Downloads", install: "Install", installing: "Installing...", installed: "Installed: ",
-    loadMore: "Load more", noResults: "No results.", needFabric: "Mods need a Fabric instance. Pick or create one.",
+    loadMore: "Load more", noResults: "No results.", needFabric: "Mods need a Fabric or Forge instance. Pick or create one.",
     downloads: "downloads", by: "by",
     overview: "Overview", ram: "Memory (MB)", ramDefault: "0 = use global setting", builtin: "CubeNova Client mods", builtinOff: "Only for Fabric instances on supported versions.",
     openStore: "Open store", noFiles: "Nothing here yet.",
@@ -50,7 +50,7 @@ const I18N = {
     updates: "Updates", version: "Version", checkNow: "Check for updates", checking: "Checking...",
     upToDate: "You are up to date.", updateAvail: "A new version is available.", updateFail: "Could not check for updates: ",
     updateTitle: "Update available", updateText: "Your version: {0}  →  latest: {1}", download: "Update now", updating: "Updating...", restarting: "Restarting...", releasePage: "Release page", later: "Later",
-    fpsBoost: "FPS Boost", fpsBoostD: "On by default: installs performance mods (Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, ModernFix) for you and uses optimized Java settings. Your video settings are not changed. Needs internet the first time.",
+    fpsBoost: "FPS Boost", fpsBoostD: "On by default: CubeNova's own FPS Boost. The mod culls far entities, limits particle bursts and lowers the frame rate while the window is in the background, and the game starts with tuned Java (GC) settings. Nothing is downloaded and your video settings are not changed.",
     autoCheck: "Check for updates on startup", unknownVer: "unknown",
     m_freelook: "Freelook", m_freelook_d: "Hold Left Alt to look around without turning your player",
     m_capes: "Custom capes", m_capes_d: "Show your custom cape (only you can see it)",
@@ -58,6 +58,11 @@ const I18N = {
     elytraTitle: "Custom elytra", elytraSub: "Optional. Without one you get the normal elytra (your cape is not drawn on it).", elytraNone: "Using the normal elytra.", elytraChoose: "Choose image", elytraRemove: "Remove elytra", elytraSaved: "Elytra saved", elytraRemoved: "Elytra removed", cropTitleElytra: "Adjust your elytra",
     cropTitle: "Adjust your cape", cropHint: "Drag the box to move it, drag the corner to resize. The selected area becomes the back of the cape / the outside of the wing.", cropPreview: "Preview", cropBad: "Could not open this image.",
     capeFor: "Account", capeNone: "No cape uploaded.", capeChoose: "Choose image", capeRemove: "Remove cape", capeUploaded: "Cape saved", capeRemoved: "Cape removed", capeLoading: "Loading...",
+    hub: "Tools", hub_shots: "Screenshots", hub_servers: "Servers", hub_stats: "Play time",
+    shotEmpty: "No screenshots yet. Press F2 in game to take one.", shotCount: "{0} screenshots", shotCopy: "Copy", shotCopied: "Copied to the clipboard", shotShow: "Show in folder", shotDelConfirm: "Delete this screenshot? This cannot be undone.",
+    srvAdd: "Add server", srvName: "Name", srvAddr: "Address", srvAddrHint: "example.com or example.com:25565", srvJoin: "Join", srvRefresh: "Refresh", srvJoinWith: "Join with",
+    srvEmpty: "No servers yet. Add one to see its player count and ping.", srvPlayers: "{0} / {1} online", srvOffline: "Offline or unreachable", srvChecking: "Checking...", srvRunning: "Close the game first to join a server.", srvRemoveConfirm: "Remove this server from the list?",
+    stTotal: "Total play time", stLaunches: "launches", stNever: "Never played", stLast: "Last played", stNone: "No play time recorded yet. It is counted from now on.", stPlayed: "Played",
     noClientVersions: "No CubeNova Client version found. Build the mod first (run build-mod.bat in CubeNova-Client-Mods\\CubeNova-Client-<version>), then restart the launcher.",
   },
   zh: {
@@ -65,11 +70,11 @@ const I18N = {
     launch: "開始遊戲", stop: "停止", starting: "啟動中...", running: "遊戲執行中",
     noInstance: "還沒有實例", noInstanceSub: "建立一個實例就能開始玩。",
     newInstance: "新增實例", create: "建立", cancel: "取消", close: "關閉", save: "儲存", del: "刪除", folder: "資料夾", manage: "管理",
-    name: "名稱", mcVersion: "Minecraft 版本", loader: "載入器", vanilla: "原版", fabric: "Fabric", showSnaps: "顯示快照版",
+    name: "名稱", mcVersion: "Minecraft 版本", loader: "載入器", vanilla: "原版", fabric: "Fabric", forge: "Forge", showSnaps: "顯示快照版",
     console: "主控台", noLogs: "遊戲輸出會顯示在這裡。",
     search: "搜尋...", installTo: "安裝到", mods: "模組", resourcepacks: "資源包", shaders: "光影",
     sortRel: "相關度", sortDl: "下載數", install: "安裝", installing: "安裝中...", installed: "已安裝：",
-    loadMore: "載入更多", noResults: "沒有結果。", needFabric: "模組需要 Fabric 實例，請選擇或建立一個。",
+    loadMore: "載入更多", noResults: "沒有結果。", needFabric: "模組需要 Fabric 或 Forge 實例，請選擇或建立一個。",
     downloads: "次下載", by: "作者",
     overview: "概覽", ram: "記憶體 (MB)", ramDefault: "0 = 使用全域設定", builtin: "CubeNova 內建模組", builtinOff: "僅支援的版本且為 Fabric 實例。",
     openStore: "前往商店", noFiles: "這裡還沒有東西。",
@@ -90,7 +95,7 @@ const I18N = {
     updates: "更新", version: "版本", checkNow: "檢查更新", checking: "檢查中...",
     upToDate: "目前已是最新版本。", updateAvail: "有新版本可以更新。", updateFail: "無法檢查更新：",
     updateTitle: "有新版本", updateText: "你的版本：{0}  →  最新版本：{1}", download: "立即更新", updating: "更新中...", restarting: "即將重新啟動...", releasePage: "Release 頁面", later: "稍後",
-    fpsBoost: "FPS 加速", fpsBoostD: "預設開啟：自動幫你安裝效能模組 (Sodium、Lithium、FerriteCore、EntityCulling、ImmediatelyFast、ModernFix) 並使用優化的 Java 參數。不會改你的畫面設定。第一次需要網路。",
+    fpsBoost: "FPS 加速", fpsBoostD: "預設開啟：CubeNova 自己做的 FPS 加速。模組會不畫太遠的實體、限制瞬間大量粒子、視窗在背景時降低幀數，並用調校過的 Java (GC) 參數啟動遊戲。不會下載任何東西，也不會改你的畫面設定。",
     autoCheck: "啟動時自動檢查更新", unknownVer: "未知",
     m_freelook: "自由視角", m_freelook_d: "按住左 Alt 環顧四周，不會轉動你的角色",
     m_capes: "自訂披風", m_capes_d: "顯示你的自訂披風 (只有你自己看得到)",
@@ -98,6 +103,11 @@ const I18N = {
     elytraTitle: "自訂鞘翅", elytraSub: "選用。沒有設定時會是普通鞘翅 (不會把披風貼在鞘翅上)。", elytraNone: "使用普通鞘翅。", elytraChoose: "選擇圖片", elytraRemove: "移除鞘翅", elytraSaved: "鞘翅已儲存", elytraRemoved: "鞘翅已移除", cropTitleElytra: "調整你的鞘翅",
     cropTitle: "調整你的披風", cropHint: "拖曳方框移動位置，拖曳右下角調整大小。框選的範圍會成為披風的背面 / 鞘翅的外側。", cropPreview: "預覽", cropBad: "無法開啟這張圖片。",
     capeFor: "帳號", capeNone: "還沒有上傳披風。", capeChoose: "選擇圖片", capeRemove: "移除披風", capeUploaded: "披風已儲存", capeRemoved: "披風已移除", capeLoading: "載入中...",
+    hub: "工具", hub_shots: "截圖", hub_servers: "伺服器", hub_stats: "遊玩時間",
+    shotEmpty: "還沒有截圖。遊戲中按 F2 就能截圖。", shotCount: "{0} 張截圖", shotCopy: "複製", shotCopied: "已複製到剪貼簿", shotShow: "在資料夾顯示", shotDelConfirm: "要刪除這張截圖嗎？此動作無法復原。",
+    srvAdd: "新增伺服器", srvName: "名稱", srvAddr: "位址", srvAddrHint: "example.com 或 example.com:25565", srvJoin: "加入", srvRefresh: "重新整理", srvJoinWith: "使用實例",
+    srvEmpty: "還沒有伺服器。新增一個就能看到在線人數和延遲。", srvPlayers: "{0} / {1} 人在線", srvOffline: "離線或無法連線", srvChecking: "查詢中...", srvRunning: "請先關閉遊戲，才能加入伺服器。", srvRemoveConfirm: "要從清單移除這個伺服器嗎？",
+    stTotal: "總遊玩時間", stLaunches: "次啟動", stNever: "還沒玩過", stLast: "最近遊玩", stNone: "目前還沒有紀錄，從現在開始計算。", stPlayed: "已遊玩",
     noClientVersions: "找不到任何 CubeNova 客戶端版本。請先建置模組（執行 CubeNova-Client-Mods\\CubeNova-Client-<版本>\\build-mod.bat），再重開啟動器。",
   },
 };
@@ -108,6 +118,13 @@ const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n);
+const fmtDur = s => {
+  s = Math.floor(s || 0);
+  if (s < 60) return s > 0 ? "<1" + (lang === "zh" ? " 分鐘" : " min") : "0";
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return lang === "zh" ? (h ? h + " 小時 " : "") + m + " 分鐘" : (h ? h + " h " : "") + m + " min";
+};
+const fmtDate = ts => new Date(ts * 1000).toLocaleString(lang === "zh" ? "zh-TW" : "en-US", { dateStyle: "medium", timeStyle: "short" });
 const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
 
 function toast(msg, err) {
@@ -126,6 +143,7 @@ const ICONS = {
   instances: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>',
   store: '<svg viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>',
   client: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 10h4M7 13h2"/></svg>',
+  hub: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
   capes: '<svg viewBox="0 0 24 24"><path d="M8 3h8l2 4-2 14H8L6 7z"/><path d="M8 3c1 2 7 2 8 0"/></svg>',
   accounts: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
   settings: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
@@ -145,7 +163,8 @@ const S = {
 
 const curInstance = () => S.instances.find(i => i.id === S.settings.selectedInstance) || S.instances[0] || null;
 const curAccount = () => S.accounts.find(a => a.id === S.settings.selectedAccount) || S.accounts[0] || null;
-const loaderName = i => i.loader === "fabric" ? t("fabric") : t("vanilla");
+const isMod = i => i.loader === "fabric" || i.loader === "forge";
+const loaderName = i => i.loader === "fabric" ? t("fabric") : i.loader === "forge" ? t("forge") : t("vanilla");
 
 /* ───────────── events from C# ───────────── */
 function onEvent(ev, d) {
@@ -169,6 +188,7 @@ function onEvent(ev, d) {
   } else if (ev === "winstate") {
     document.body.classList.toggle("max", !!d.maximized);
   } else if (ev === "exit") {
+    reloadState().then(() => { if (["play", "instances", "hub"].includes(S.page)) render(); }).catch(() => {});
     if (d.code !== 0) {
       toast(t("exited") + d.code, true);
       S.showConsole = true;
@@ -231,11 +251,12 @@ PAGES.play = el => {
     return;
   }
   const st = S.state[inst.id] || "idle";
-  const hasBuiltin = inst.loader === "fabric" && inst.builtinMods && S.builtinVersions.includes(inst.mc);
+  const hasBuiltin = isMod(inst) && inst.builtinMods && S.builtinVersions.includes(inst.mc);
   el.innerHTML = `
   <div class="hero">
     <div><span class="tag g">${esc(inst.mc)}</span><span class="tag">${esc(loaderName(inst))}</span>${hasBuiltin ? `<span class="tag g">CubeNova Client</span>` : ""}</div>
     <h1>${esc(inst.name)}</h1>
+    ${inst.playSeconds > 0 ? `<div class="muted">${esc(t("stPlayed"))} ${esc(fmtDur(inst.playSeconds))}</div>` : ""}
     <div class="row" style="margin-top:14px">
       <button class="btn pri bigplay" id="pb">${esc(st === "idle" ? t("launch") : st === "installing" ? t("stop") : t("stop"))}</button>
       <div class="sp col" style="gap:6px;max-width:520px">
@@ -272,6 +293,7 @@ function appendLog(id, line) {
   if (con.querySelector(".dim")) con.innerHTML = "";
   const stick = con.scrollTop + con.clientHeight >= con.scrollHeight - 30;
   con.insertAdjacentHTML("beforeend", logHtml(line));
+  while (con.childElementCount > 800) con.removeChild(con.firstChild);
   if (stick) con.scrollTop = con.scrollHeight;
 }
 function updateProgress(id) {
@@ -291,7 +313,7 @@ PAGES.instances = el => {
     return `<div class="card inst ${i.id === S.settings.selectedInstance ? "sel" : ""}" data-id="${i.id}">
       <div class="row"><div class="cube">${esc((i.name[0] || "?").toUpperCase())}</div>
         <div style="min-width:0"><div class="nm" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(i.name)}</div>
-        <div><span class="tag g">${esc(i.mc)}</span><span class="tag">${esc(loaderName(i))}</span></div></div></div>
+        <div><span class="tag g">${esc(i.mc)}</span><span class="tag">${esc(loaderName(i))}</span>${i.playSeconds > 0 ? `<span class="tag">${esc(fmtDur(i.playSeconds))}</span>` : ""}</div></div></div>
       <div class="row" style="margin-top:16px">
         <button class="btn pri sm" data-a="play">${esc(st === "idle" ? t("launch") : t("stop"))}</button>
         <button class="btn sm" data-a="manage">${esc(t("manage"))}</button>
@@ -359,7 +381,7 @@ async function manageDialog(id, tab = "overview") {
   const tabName = k => k === "shaderpacks" ? t("shaders") : t(k);
   let body = "";
   if (tab === "overview") {
-    const canBuiltin = inst.loader === "fabric" && S.builtinVersions.includes(inst.mc);
+    const canBuiltin = isMod(inst) && S.builtinVersions.includes(inst.mc);
     body = `<div class="col">
       <div><label class="lbl">${esc(t("name"))}</label><input class="input" id="mg-name" value="${esc(inst.name)}"></div>
       <div><label class="lbl">${esc(t("ram"))} — <span class="dim">${esc(t("ramDefault"))}</span></label>
@@ -399,6 +421,194 @@ async function manageDialog(id, tab = "overview") {
   }
 }
 
+
+/* TOOLS: screenshots / servers / play time */
+const hub = { tab: "shots", instId: "", shots: [], servers: [], ping: {} };
+PAGES.hub = el => {
+  if (!hub.instId || !S.instances.find(i => i.id === hub.instId)) hub.instId = (curInstance() || {}).id || "";
+  el.innerHTML = `<div class="tabs">${["shots", "servers", "stats"].map(k =>
+    `<div class="tab ${hub.tab === k ? "on" : ""}" data-k="${k}">${esc(t("hub_" + k))}</div>`).join("")}</div><div id="hub-body"></div>`;
+  el.querySelectorAll(".tab").forEach(x => x.onclick = () => { hub.tab = x.dataset.k; render(); });
+  const body = $("#hub-body");
+  if (hub.tab === "shots") hubShots(body);
+  else if (hub.tab === "servers") hubServers(body);
+  else hubStats(body);
+};
+const hubActive = tab => S.page === "hub" && hub.tab === tab;
+const instOptions = sel => S.instances.map(i => `<option value="${esc(i.id)}" ${i.id === sel ? "selected" : ""}>${esc(i.name)} (${esc(i.mc)})</option>`).join("");
+
+/* screenshots */
+const shotUrl = s => `https://shots.cubenova/${encodeURIComponent(hub.instId)}/screenshots/${encodeURIComponent(s.name)}?v=${s.time}`;
+async function hubShots(body) {
+  if (!S.instances.length) { body.innerHTML = `<div class="empty">${esc(t("noInstanceSub"))}</div>`; return; }
+  body.innerHTML = `<div class="row" style="margin-bottom:14px">
+      <select class="select" id="hs-inst" style="max-width:280px">${instOptions(hub.instId)}</select><div class="sp"></div>
+      <span class="muted" id="hs-n"></span><button class="btn sm" id="hs-folder">${esc(t("folder"))}</button></div>
+    <div class="shots" id="hs-grid"></div>`;
+  $("#hs-inst").onchange = e => { hub.instId = e.target.value; hubShots(body); };
+  $("#hs-folder").onclick = () => safe(() => call("openFolder", { id: hub.instId, sub: "screenshots" }));
+  let list = [];
+  try { list = await call("shotList", { id: hub.instId }); } catch (e) { toast(e.message, true); }
+  const g = $("#hs-grid");
+  if (!hubActive("shots") || !g) return;
+  hub.shots = list;
+  $("#hs-n").textContent = t("shotCount").replace("{0}", list.length);
+  if (!list.length) { g.outerHTML = `<div class="empty">${esc(t("shotEmpty"))}</div>`; return; }
+  g.innerHTML = list.map((s, i) => `<div class="shot" data-i="${i}"><img loading="lazy" decoding="async" src="${shotUrl(s)}"><span>${esc(fmtDate(s.time))}</span></div>`).join("");
+  g.querySelectorAll(".shot").forEach(x => x.onclick = () => openShot(parseInt(x.dataset.i)));
+}
+function openShot(start) {
+  const list = hub.shots;
+  let cur = start;
+  const lb = document.createElement("div");
+  lb.id = "lb";
+  const close = () => {
+    document.removeEventListener("keydown", onKey);
+    lb.remove();
+    if (hubActive("shots")) hubShots($("#hub-body"));
+  };
+  const step = d => { if (list.length) { cur = (cur + d + list.length) % list.length; draw(); } };
+  const doDelete = () => {
+    if (!confirm(t("shotDelConfirm"))) return;
+    safe(async () => {
+      await call("shotDelete", { id: hub.instId, name: list[cur].name });
+      list.splice(cur, 1);
+      if (!list.length) return close();
+      cur = Math.min(cur, list.length - 1);
+      draw();
+    });
+  };
+  const act = a => {
+    const s = list[cur];
+    if (a === "x") close();
+    else if (a === "prev") step(-1);
+    else if (a === "next") step(1);
+    else if (a === "del") doDelete();
+    else if (a === "show") safe(() => call("shotShow", { id: hub.instId, name: s.name }));
+    else if (a === "copy") safe(async () => { await call("shotCopy", { id: hub.instId, name: s.name }); toast(t("shotCopied")); });
+  };
+  function onKey(e) {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "Delete") doDelete();
+  }
+  function draw() {
+    const s = list[cur];
+    lb.innerHTML = `<div class="lb-top"><span class="lb-name">${esc(s.name)} <span class="dim">(${cur + 1}/${list.length} · ${esc(fmtSize(s.size))})</span></span><div class="sp"></div>
+        <button class="btn sm" data-a="copy">${esc(t("shotCopy"))}</button><button class="btn sm" data-a="show">${esc(t("shotShow"))}</button>
+        <button class="btn sm dng" data-a="del">${esc(t("del"))}</button><button class="btn sm" data-a="x">${esc(t("close"))}</button></div>
+      <img src="${shotUrl(s)}"><button class="lb-nav l" data-a="prev">‹</button><button class="lb-nav r" data-a="next">›</button>`;
+    lb.querySelectorAll("[data-a]").forEach(b => b.onclick = e => { e.stopPropagation(); act(b.dataset.a); });
+  }
+  lb.addEventListener("mousedown", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(lb);
+  draw();
+}
+
+/* servers */
+async function hubServers(body) {
+  if (!S.instances.length) { body.innerHTML = `<div class="empty">${esc(t("noInstanceSub"))}</div>`; return; }
+  try { hub.servers = await call("serverList"); } catch (e) { toast(e.message, true); }
+  if (!hubActive("servers")) return;
+  body.innerHTML = `<div class="row" style="margin-bottom:14px">
+      <span class="muted">${esc(t("srvJoinWith"))}</span><select class="select" id="sv-inst" style="max-width:260px">${instOptions(hub.instId)}</select>
+      <div class="sp"></div><button class="btn sm" id="sv-ref">${esc(t("srvRefresh"))}</button><button class="btn pri sm" id="sv-add">+ ${esc(t("srvAdd"))}</button></div>
+    <div id="sv-list"></div>`;
+  $("#sv-inst").onchange = e => { hub.instId = e.target.value; };
+  $("#sv-ref").onclick = pingAll;
+  $("#sv-add").onclick = addServerDialog;
+  drawServers();
+  pingAll();
+}
+function latClass(ms) { return ms < 0 ? "dim" : ms < 100 ? "lat g" : ms < 250 ? "lat y" : "lat r"; }
+function drawServers() {
+  const box = $("#sv-list");
+  if (!box || !hubActive("servers")) return;
+  if (!hub.servers.length) { box.innerHTML = `<div class="empty">${esc(t("srvEmpty"))}</div>`; return; }
+  box.innerHTML = hub.servers.map(sv => {
+    const p = hub.ping[sv.id];
+    let info;
+    if (!p || p.loading) info = `<span class="dim">${esc(t("srvChecking"))}</span>`;
+    else if (!p.online) info = `<span class="lat r">${esc(t("srvOffline"))}</span>`;
+    else info = `<b>${esc(t("srvPlayers").replace("{0}", p.players.toLocaleString()).replace("{1}", p.maxPlayers.toLocaleString()))}</b>
+      <span class="${latClass(p.latency)}">${p.latency >= 0 ? p.latency + " ms" : ""}</span><span class="dim">${esc(p.version)}</span>`;
+    const icon = p && p.favicon ? `<img class="ic" src="${esc(p.favicon)}">` : `<div class="ph"></div>`;
+    return `<div class="item srv" data-id="${esc(sv.id)}">${icon}
+      <div class="sp" style="min-width:0"><div class="nm">${esc(sv.name)} <span class="dim" style="font-weight:400;font-size:12px">${esc(sv.address)}</span></div>
+        <div class="ds motd">${p && p.online ? esc(p.motd) : ""}</div></div>
+      <div class="srvinfo">${info}</div>
+      <button class="btn pri sm" data-a="join">${esc(t("srvJoin"))}</button><button class="btn sm dng" data-a="rm">✕</button></div>`;
+  }).join("");
+  box.querySelectorAll(".srv").forEach(row => {
+    const sv = hub.servers.find(x => x.id === row.dataset.id);
+    row.querySelector('[data-a="join"]').onclick = () => joinServer(sv);
+    row.querySelector('[data-a="rm"]').onclick = () => {
+      if (!confirm(t("srvRemoveConfirm"))) return;
+      safe(async () => { await call("serverRemove", { id: sv.id }); hub.servers = hub.servers.filter(x => x.id !== sv.id); drawServers(); });
+    };
+  });
+}
+function pingAll() {
+  hub.servers.forEach(sv => {
+    hub.ping[sv.id] = { loading: true };
+    call("serverPing", { address: sv.address })
+      .then(r => { hub.ping[sv.id] = r; })
+      .catch(e => { hub.ping[sv.id] = { online: false, error: e.message }; })
+      .finally(drawServers);
+  });
+  drawServers();
+}
+function joinServer(sv) {
+  const inst = S.instances.find(i => i.id === hub.instId);
+  if (!inst) return;
+  if ((S.state[inst.id] || "idle") !== "idle") { toast(t("srvRunning"), true); return; }
+  safe(async () => {
+    S.settings.selectedInstance = inst.id;
+    call("selectInstance", { id: inst.id });
+    go("play");
+    await call("launch", { id: inst.id, server: sv.address });
+  });
+}
+function addServerDialog() {
+  openModal(`<h3>${esc(t("srvAdd"))}</h3><div class="col">
+    <div><label class="lbl">${esc(t("srvName"))}</label><input class="input" id="sa-name"></div>
+    <div><label class="lbl">${esc(t("srvAddr"))}</label><input class="input" id="sa-addr" placeholder="${esc(t("srvAddrHint"))}"></div>
+    <div class="row"><div class="sp"></div><button class="btn" id="sa-cancel">${esc(t("cancel"))}</button><button class="btn pri" id="sa-ok">${esc(t("add"))}</button></div></div>`);
+  $("#sa-cancel").onclick = closeModal;
+  const ok = () => safe(async () => {
+    const sv = await call("serverAdd", { name: $("#sa-name").value, address: $("#sa-addr").value });
+    hub.servers.push(sv);
+    closeModal();
+    hub.ping[sv.id] = { loading: true };
+    drawServers();
+    call("serverPing", { address: sv.address }).then(r => { hub.ping[sv.id] = r; }).finally(drawServers);
+  });
+  $("#sa-ok").onclick = ok;
+  $("#sa-addr").onkeydown = e => { if (e.key === "Enter") ok(); };
+  $("#sa-name").focus();
+}
+
+/* play time */
+async function hubStats(body) {
+  try { await reloadState(); } catch (e) { toast(e.message, true); }
+  if (!hubActive("stats")) return;
+  const list = S.instances.slice().sort((a, b) => (b.playSeconds || 0) - (a.playSeconds || 0));
+  const total = list.reduce((n, i) => n + (i.playSeconds || 0), 0);
+  const launches = list.reduce((n, i) => n + (i.launches || 0), 0);
+  const max = Math.max(1, ...list.map(i => i.playSeconds || 0));
+  body.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="dim">${esc(t("stTotal"))}</div>
+      <div class="big">${esc(fmtDur(total))}</div><div class="muted">${launches} ${esc(t("stLaunches"))}</div></div>` +
+    (list.length ? list.map(i => `<div class="item"><div class="cube sm">${esc((i.name[0] || "?").toUpperCase())}</div>
+      <div class="sp" style="min-width:0"><div class="nm">${esc(i.name)} <span class="tag g">${esc(i.mc)}</span></div>
+        <div class="bar" style="margin:7px 0 5px"><i style="width:${Math.round(((i.playSeconds || 0) / max) * 100)}%"></i></div>
+        <div class="dim" style="font-size:12px">${i.lastPlayed ? esc(t("stLast")) + ": " + esc(fmtDate(i.lastPlayed)) : esc(t("stNever"))} · ${i.launches || 0} ${esc(t("stLaunches"))}</div></div>
+      <div class="durv">${esc(fmtDur(i.playSeconds))}</div></div>`).join("")
+      : `<div class="empty">${esc(t("noInstanceSub"))}</div>`) +
+    (total === 0 && list.length ? `<div class="dim" style="margin-top:12px">${esc(t("stNone"))}</div>` : "");
+}
+
 /* STORE */
 PAGES.store = el => {
   const s = S.store;
@@ -412,14 +622,14 @@ PAGES.store = el => {
       <div style="width:150px"><select class="select" id="st-sort"><option value="relevance" ${s.sort === "relevance" ? "selected" : ""}>${esc(t("sortRel"))}</option><option value="downloads" ${s.sort === "downloads" ? "selected" : ""}>${esc(t("sortDl"))}</option></select></div>
     </div>
     <div class="tabs">${types.map(([k, n]) => `<div class="tab ${k === s.type ? "on" : ""}" data-k="${k}">${esc(n)}</div>`).join("")}</div>
-    ${!inst ? `<div class="empty">${esc(t("noInstance"))}</div>` : (s.type === "mod" && inst.loader !== "fabric") ? `<div class="empty">${esc(t("needFabric"))}</div>` : `<div id="st-list"></div>`}`;
+    ${!inst ? `<div class="empty">${esc(t("noInstance"))}</div>` : (s.type === "mod" && !isMod(inst)) ? `<div class="empty">${esc(t("needFabric"))}</div>` : `<div id="st-list"></div>`}`;
   if (!inst) return;
   $("#st-inst").onchange = e => { s.instanceId = e.target.value; s.hits = []; s.offset = 0; render(); };
   let timer;
   $("#st-q").oninput = e => { s.query = e.target.value; clearTimeout(timer); timer = setTimeout(() => runSearch(true), 350); };
   $("#st-sort").onchange = e => { s.sort = e.target.value; runSearch(true); };
   el.querySelectorAll(".tab").forEach(x => x.onclick = () => { s.type = x.dataset.k; s.hits = []; s.offset = 0; render(); });
-  if (s.type === "mod" && inst.loader !== "fabric") return;
+  if (s.type === "mod" && !isMod(inst)) return;
   if (!s.hits.length) runSearch(true); else drawHits();
 };
 async function runSearch(reset) {
@@ -462,7 +672,7 @@ function drawHits() {
 /* CLIENT (built-in mods) */
 const MODULES = ["fps", "cps", "keystrokes", "coords", "direction", "clock", "nightvision", "sprint", "zoom", "freelook", "capes", "uncap"];
 PAGES.client = async el => {
-  const fabrics = S.instances.filter(i => i.loader === "fabric");
+  const fabrics = S.instances.filter(isMod);
   if (!fabrics.length) {
     el.innerHTML = `<div class="card"><h2>${esc(t("clientTitle"))}</h2><p class="muted">${esc(t("clientSub"))}</p></div><div class="empty">${esc(t("clientNeedFabric"))}<br><br><button class="btn pri" id="nw">${esc(t("newInstance"))}</button></div>`;
     $("#nw").onclick = newInstanceDialog;

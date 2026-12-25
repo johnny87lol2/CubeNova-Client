@@ -35,6 +35,12 @@ public static class BuiltinMods
 
     public static string? JarFor(string mc)
     {
+        // Legacy versions (1.8.9) ship a Forge jar of their own
+        if (GameLauncher.IsLegacy(mc))
+        {
+            string fp = Path.Combine(Paths.BuiltinDir, $"cubenova-forge-{mc}.jar");
+            return File.Exists(fp) ? fp : null;
+        }
         // One universal jar for every supported version (preferred), else a per-version jar.
         if (UniversalVersions().Contains(mc)) return Path.Combine(Paths.BuiltinDir, UniversalName);
         string p = Path.Combine(Paths.BuiltinDir, $"cubenova-client-{mc}.jar");
@@ -45,6 +51,8 @@ public static class BuiltinMods
     {
         var list = UniversalVersions();
         if (!Directory.Exists(Paths.BuiltinDir)) return list;
+        foreach (var f in Directory.GetFiles(Paths.BuiltinDir, "cubenova-forge-*.jar"))
+            list.Add(Path.GetFileNameWithoutExtension(f)["cubenova-forge-".Length..]);
         foreach (var f in Directory.GetFiles(Paths.BuiltinDir, "cubenova-client-*.jar"))
         {
             string n = Path.GetFileNameWithoutExtension(f);
@@ -64,7 +72,7 @@ public static class BuiltinMods
         string mods = Path.Combine(Paths.InstanceDir(inst.Id), "mods");
         string target = Path.Combine(mods, TargetName);
 
-        if (inst.Loader != "fabric" || !inst.BuiltinMods)
+        if (inst.Loader == "vanilla" || !inst.BuiltinMods)
         {
             try { if (File.Exists(target)) File.Delete(target); } catch { }
             return;
@@ -81,6 +89,7 @@ public static class BuiltinMods
             File.Copy(jar, target, true);
             File.SetLastWriteTimeUtc(target, src.LastWriteTimeUtc);
         }
+        if (inst.Loader == "forge") return; // Forge 版的 CubeNova Client 不需要 Fabric API
         report(L.T("Installing Fabric API...", "安裝 Fabric API 中..."));
         try { await Modrinth.EnsureFabricApi(inst, ct); }
         catch (Exception ex) when (ex is not OperationCanceledException)

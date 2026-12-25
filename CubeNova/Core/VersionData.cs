@@ -149,6 +149,14 @@ public static class VersionResolver
                     };
                     natives.Add((ne, lib["extract"]));
                 }
+                else if (lib["downloads"] == null)
+                {
+                    // Legacy Fabric 等沒有 downloads 區塊的函式庫：用 maven 路徑組出 natives 的網址
+                    string nrel = Paths.MavenToPath(name + ":" + nativeClassifier);
+                    string nbase = (string?)lib["url"] ?? "https://libraries.minecraft.net/";
+                    if (!nbase.EndsWith("/")) nbase += "/";
+                    natives.Add((new LibEntry { Key = key + ":native", RelPath = nrel, Url = nbase + nrel }, lib["extract"]));
+                }
             }
 
             if (!seen.Add(key)) continue;
@@ -165,7 +173,7 @@ public static class VersionResolver
                     Size = (long?)art["size"] ?? 0,
                 };
             }
-            else if (lib["downloads"] != null && nativeClassifier != null)
+            else if (nativeClassifier != null)
             {
                 continue; // 只有 natives 的函式庫，不進 classpath
             }

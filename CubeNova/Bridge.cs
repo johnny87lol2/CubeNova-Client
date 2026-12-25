@@ -178,7 +178,7 @@ public class Bridge
             case "createInstance":
             {
                 string mc = S(a, "mc");
-                string loader = "fabric";
+                string loader = GameLauncher.IsLegacy(mc) ? "forge" : "fabric";
                 string name = S(a, "name").Trim();
                 if (mc == "") throw new Exception(L.T("Pick a Minecraft version.", "請選擇 Minecraft 版本。"));
                 if (BuiltinMods.JarFor(mc) == null)
@@ -187,6 +187,8 @@ public class Bridge
                 var inst = new Instance { Name = name, Mc = mc, Loader = loader };
                 if (loader == "fabric")
                     inst.LoaderVersion = await GameLauncher.LatestFabricLoader(mc, CancellationToken.None);
+                else if (GameLauncher.ForgeVersions.TryGetValue(mc, out var fv))
+                    inst.LoaderVersion = fv;
                 st.Instances.Add(inst);
                 st.SelectedInstance = inst.Id;
                 Directory.CreateDirectory(Paths.InstanceDir(inst.Id));
@@ -241,8 +243,85 @@ public class Bridge
 
             // ───── 啟動 ─────
             case "launch":
-                await Launch(S(a, "id"));
+                await Launch(S(a, "id"), S(a, "server"));
                 return true;
+
+            // ───── 截圖相簿 ─────
+            case "shotList":
+            {
+                var inst = GetInstance(S(a, "id"));
+                string dir = Path.Combine(Paths.InstanceDir(inst.Id), "screenshots");
+                if (!Directory.Exists(dir)) return new List<object>();
+                return Directory.GetFiles(dir)
+                    .Select(f => new FileInfo(f))
+                    .Where(f => IsImage(f.Name))
+                    .OrderByDescending(f => f.LastWriteTimeUtc)
+                    .Take(500)
+                    .Select(f => new
+                    {
+                        name = f.Name,
+                        size = f.Length,
+                        time = new DateTimeOffset(f.LastWriteTimeUtc).ToUnixTimeSeconds(),
+                    })
+                    .ToList();
+            }
+
+            case "shotCopy":
+            {
+                string path = ShotPath(GetInstance(S(a, "id")), S(a, "name"));
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    var bmp = new System.Windows.Media.Imaging.BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                    bmp.UriSource = new Uri(path);
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    // 剪貼簿偶爾被其他程式占用，重試幾次
+                    for (int i = 0; ; i++)
+                    {
+                        try { System.Windows.Clipboard.SetImage(bmp); break; }
+                        catch when (i < 5) { Thread.Sleep(60); }
+                    }
+                });
+                return true;
+            }
+
+            case "shotShow":
+            {
+                string path = ShotPath(GetInstance(S(a, "id")), S(a, "name"));
+                Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true });
+                return true;
+            }
+
+            case "shotDelete":
+                File.Delete(ShotPath(GetInstance(S(a, "id")), S(a, "name")));
+                return true;
+
+            // ───── 伺服器清單 ─────
+            case "serverList":
+                return st.Servers;
+
+            case "serverAdd":
+            {
+                string addr = S(a, "address").Trim();
+                if (addr == "" || addr.Length > 255 || addr.Any(char.IsWhiteSpace))
+                    throw new Exception(L.T("Enter a server address such as example.com or example.com:25565.", "請輸入伺服器位址，例如 example.com 或 example.com:25565。"));
+                string name = S(a, "name").Trim();
+                if (name == "") name = addr;
+                var sv = new ServerEntry { Name = name.Length > 60 ? name[..60] : name, Address = addr };
+                st.Servers.Add(sv);
+                Store.Save();
+                return sv;
+            }
+
+            case "serverRemove":
+                st.Servers.RemoveAll(x => x.Id == S(a, "id"));
+                Store.Save();
+                return true;
+
+            case "serverPing":
+                return await ServerPing.Query(S(a, "address"));
 
             case "stop":
             {
@@ -276,8 +355,8 @@ public class Bridge
             {
                 var inst = GetInstance(S(a, "instanceId"));
                 string type = S(a, "type");
-                if (type == "mod" && inst.Loader != "fabric")
-                    throw new Exception(L.T("Mods need a Fabric instance.", "模組需要 Fabric 實例。"));
+                if (type == "mod" && inst.Loader == "vanilla")
+                    throw new Exception(L.T("Mods need a Fabric or Forge instance.", "模組需要 Fabric 或 Forge 實例。"));
                 return await Modrinth.Install(S(a, "projectId"), type, inst, null, CancellationToken.None);
             }
 
@@ -321,7 +400,7 @@ public class Bridge
                 return new
                 {
                     available = BuiltinMods.JarFor(inst.Mc) != null,
-                    fabric = inst.Loader == "fabric",
+                    fabric = inst.Loader != "vanilla",
                     config = BuiltinMods.ReadConfig(inst),
                 };
             }
@@ -363,6 +442,20 @@ public class Bridge
         catch { return 8192; }
     }
 
+    static bool IsImage(string name)
+    {
+        string e = Path.GetExtension(name).ToLowerInvariant();
+        return e == ".png" || e == ".jpg" || e == ".jpeg";
+    }
+
+    static string ShotPath(Instance inst, string name)
+    {
+        if (Path.GetFileName(name) != name || !IsImage(name)) throw new Exception("bad file name");
+        string path = Path.Combine(Paths.InstanceDir(inst.Id), "screenshots", name);
+        if (!File.Exists(path)) throw new Exception(L.T("The screenshot no longer exists.", "這張截圖已經不存在。"));
+        return path;
+    }
+
     static string KindFolder(string kind) => kind switch
     {
         "mods" => "mods",
@@ -390,7 +483,7 @@ public class Bridge
             .ToList();
     }
 
-    async Task Launch(string id)
+    async Task Launch(string id, string joinServer = "")
     {
         var st = Store.Current;
         var inst = GetInstance(id);
@@ -415,14 +508,40 @@ public class Bridge
             Report(L.T("Starting game...", "啟動遊戲中..."), 1);
 
             inst.LastPlayed = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            inst.Launches++;
             Store.Save();
 
+            // 遊玩時間：遊戲執行中每分鐘記一次，結束時補上剩下的秒數 (啟動器中途被關掉也不會全部遺失)
+            long startedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long counted = 0;
+            void Tally()
+            {
+                long el = Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - startedAt);
+                lock (inst) { inst.PlaySeconds += el - counted; counted = el; }
+                Store.Save();
+            }
+            var playTimer = new System.Threading.Timer(_ => { try { Tally(); } catch { } }, null, 60_000, 60_000);
+
             var tail = new Queue<string>();
+            long winStart = Environment.TickCount64; int winCount = 0, skipped = 0;
             var proc = GameLauncher.Start(inst, acc, launchId, java, ver, line =>
             {
                 lock (tail) { tail.Enqueue(line); while (tail.Count > 80) tail.Dequeue(); }
-                _emit("log", new { id, line });
-            });
+                // a game that spams its log must not drown the launcher: at most 60 lines per second reach the UI
+                bool send = true; string? note = null;
+                lock (tail)
+                {
+                    long now = Environment.TickCount64;
+                    if (now - winStart >= 1000)
+                    {
+                        if (skipped > 0) note = $"... {skipped} log lines skipped ...";
+                        winStart = now; winCount = 0; skipped = 0;
+                    }
+                    if (++winCount > 60) { skipped++; send = false; }
+                }
+                if (note != null) _emit("log", new { id, line = note });
+                if (send) _emit("log", new { id, line });
+            }, joinServer);
             _running[id] = proc;
             _emit("state", new { id, state = "running" });
             _gameRunningChanged(true);
@@ -431,6 +550,8 @@ public class Bridge
             {
                 int code = -1;
                 try { code = proc.ExitCode; } catch { }
+                playTimer.Dispose();
+                try { Tally(); } catch { }
                 string tailText;
                 lock (tail) tailText = string.Join("\n", tail);
                 Application.Current.Dispatcher.BeginInvoke((Action)(() =>

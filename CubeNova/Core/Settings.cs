@@ -27,6 +27,16 @@ public class Instance
     public bool BuiltinMods { get; set; } = true;
     public long Created { get; set; } = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     public long LastPlayed { get; set; } = 0;
+    /// <summary>累計遊玩秒數</summary>
+    public long PlaySeconds { get; set; } = 0;
+    public int Launches { get; set; } = 0;
+}
+
+public class ServerEntry
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..8];
+    public string Name { get; set; } = "";
+    public string Address { get; set; } = "";
 }
 
 public class Settings
@@ -42,6 +52,7 @@ public class Settings
     public string SelectedInstance { get; set; } = "";
     public List<Account> Accounts { get; set; } = new();
     public List<Instance> Instances { get; set; } = new();
+    public List<ServerEntry> Servers { get; set; } = new();
 }
 
 public static class Store

@@ -42,10 +42,58 @@ public static class GameLauncher
         await Net.Download((string)v["url"]!, path, null, ct);
     }
 
+    /// <summary>1.13.2 以下（含 1.8.9）沒有官方 Fabric，CubeNova 改用 Forge。</summary>
+    public static bool IsLegacy(string mc)
+    {
+        var p = mc.Split('.');
+        return p.Length >= 2 && p[0] == "1" && int.TryParse(p[1], out int minor) && minor <= 13;
+    }
+
+    /// <summary>CubeNova Client 支援的 Forge 版本 (Minecraft 版本 → forge 版本)</summary>
+    public static readonly Dictionary<string, string> ForgeVersions = new()
+    {
+        ["1.8.9"] = "1.8.9-11.15.1.2318-1.8.9",
+    };
+
+    public static string FabricMeta(string mc) => "https://meta.fabricmc.net/v2/versions/loader";
+
+    /// <summary>確保 Forge 的 version JSON 與 universal jar 存在 (舊版 installer 格式)，回傳要啟動的版本 id</summary>
+    static async Task<string> EnsureForge(Instance inst, CancellationToken ct)
+    {
+        if (!ForgeVersions.TryGetValue(inst.Mc, out var fv))
+            throw new Exception(L.T($"Forge is not available for Minecraft {inst.Mc}.", $"Minecraft {inst.Mc} 沒有可用的 Forge。"));
+        if (string.IsNullOrEmpty(inst.LoaderVersion)) { inst.LoaderVersion = fv; Store.Save(); }
+        string id = $"{inst.Mc}-forge{fv}";
+        string jsonPath = Paths.VersionJson(id);
+        string univPath = Path.Combine(Paths.Libraries, Paths.MavenToPath($"net.minecraftforge:forge:{fv}").Replace('/', Path.DirectorySeparatorChar));
+        if (File.Exists(jsonPath) && File.Exists(univPath)) return id;
+
+        string tmp = Path.Combine(Paths.Cache, $"forge-{fv}-installer.jar");
+        if (!File.Exists(tmp))
+            await Net.Download($"https://maven.minecraftforge.net/net/minecraftforge/forge/{fv}/forge-{fv}-installer.jar", tmp, null, ct);
+        using var zip = System.IO.Compression.ZipFile.OpenRead(tmp);
+        var profEntry = zip.GetEntry("install_profile.json") ?? throw new Exception("Forge installer: install_profile.json missing");
+        JObject prof;
+        using (var rd = new StreamReader(profEntry.Open())) prof = JObject.Parse(rd.ReadToEnd());
+        var vi = prof["versionInfo"] as JObject ?? throw new Exception("Forge installer: versionInfo missing");
+        string target = (string?)prof["install"]?["target"] ?? (string?)vi["id"] ?? id;
+        string filePath = (string?)prof["install"]?["filePath"] ?? $"forge-{fv}-universal.jar";
+        // 舊的 forge 函式庫網址是 http://files.minecraftforge.net/maven/，改成現在的 maven
+        vi["id"] = id;
+        string text = vi.ToString().Replace("http://files.minecraftforge.net/maven/", "https://maven.minecraftforge.net/");
+        Directory.CreateDirectory(Path.GetDirectoryName(jsonPath)!);
+        File.WriteAllText(jsonPath, text);
+
+        var ue = zip.GetEntry(filePath) ?? throw new Exception("Forge installer: " + filePath + " missing");
+        Directory.CreateDirectory(Path.GetDirectoryName(univPath)!);
+        ue.ExtractToFile(univPath, true);
+        return id;
+    }
+
     /// <summary>取得 Fabric 最新穩定 loader 版本</summary>
     public static async Task<string> LatestFabricLoader(string mc, CancellationToken ct)
     {
-        var arr = await Net.GetJson($"https://meta.fabricmc.net/v2/versions/loader/{Uri.EscapeDataString(mc)}", ct) as JArray;
+        var arr = await Net.GetJson($"{FabricMeta(mc)}/{Uri.EscapeDataString(mc)}", ct) as JArray;
         if (arr == null || arr.Count == 0)
             throw new Exception(L.T($"Fabric is not available for Minecraft {mc}.", $"Minecraft {mc} 沒有 Fabric 可用。"));
         var stable = arr.FirstOrDefault(x => (bool?)x["loader"]?["stable"] == true) ?? arr[0];
@@ -64,7 +112,7 @@ public static class GameLauncher
         string path = Paths.VersionJson(id);
         if (!File.Exists(path))
         {
-            string url = $"https://meta.fabricmc.net/v2/versions/loader/{Uri.EscapeDataString(inst.Mc)}/{Uri.EscapeDataString(inst.LoaderVersion)}/profile/json";
+            string url = $"{FabricMeta(inst.Mc)}/{Uri.EscapeDataString(inst.Mc)}/{Uri.EscapeDataString(inst.LoaderVersion)}/profile/json";
             string json = await Net.GetString(url, ct);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(path, json);
@@ -78,10 +126,12 @@ public static class GameLauncher
     public static async Task<(string launchId, string javaPath, JObject ver)> Prepare(
         Instance inst, Action<string, double> report, CancellationToken ct)
     {
+        if (inst.Loader == "fabric" && IsLegacy(inst.Mc)) { inst.Loader = "forge"; inst.LoaderVersion = ""; Store.Save(); } // 舊的 Legacy Fabric 實例改用 Forge
         report(L.T("Fetching version info...", "取得版本資訊中..."), 0.01);
         await EnsureVanillaJson(inst.Mc, ct);
         string launchId = inst.Mc;
         if (inst.Loader == "fabric") launchId = await EnsureFabric(inst, ct);
+        else if (inst.Loader == "forge") launchId = await EnsureForge(inst, ct);
 
         var ver = VersionResolver.Resolve(launchId);
         int javaMajor = VersionResolver.JavaMajor(ver);
@@ -194,8 +244,18 @@ public static class GameLauncher
         return Convert.ToHexString(hash).ToLowerInvariant();
     }
 
+    /// <summary>啟動後直接進入伺服器：1.20 以後用 quickPlay，更舊的版本用 --server / --port</summary>
+    static string[] JoinArgs(string mc, string addr)
+    {
+        var p = mc.Split('.');
+        bool legacy = p.Length >= 2 && p[0] == "1" && int.TryParse(p[1], out var minor) && minor < 20;
+        if (!legacy) return new[] { "--quickPlayMultiplayer", addr };
+        var (host, port, _) = ServerPing.Parse(addr);
+        return new[] { "--server", host, "--port", port.ToString() };
+    }
+
     public static Process Start(Instance inst, Account acc, string launchId, string javaPath, JObject ver,
-        Action<string> onLine)
+        Action<string> onLine, string joinServer = "")
     {
         string gameDir = Paths.InstanceDir(inst.Id);
         Directory.CreateDirectory(gameDir);
@@ -263,6 +323,9 @@ public static class GameLauncher
         {
             jvm = Expand(args["jvm"] as JArray);
             game = Expand(args["game"] as JArray);
+            // 舊版 (1.12 以前) 的原版 json 用 minecraftArguments；Fabric profile 的 arguments 只有額外參數，兩者要合併
+            if (ver["minecraftArguments"] is JValue legacy && legacy.Value is string la)
+                game.InsertRange(0, la.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(Sub));
         }
         else
         {
@@ -280,10 +343,13 @@ public static class GameLauncher
         int ram = inst.RamMb > 0 ? inst.RamMb : Store.Current.RamMb;
         var final = new List<string> { $"-Xmx{ram}M", $"-Xms{Math.Min(ram, 1024)}M" };
         if (Store.Current.FpsBoost) final.AddRange(Boost.JvmFlags);
+        final.Add(Boost.ModSwitch);
+        final.AddRange(new[] { "-Dsun.java2d.d3d=false", "-Dsun.java2d.noddraw=true" });
         final.AddRange(Store.Current.JvmArgs.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         final.AddRange(jvm);
         final.Add((string)ver["mainClass"]!);
         final.AddRange(game);
+        if (!string.IsNullOrWhiteSpace(joinServer)) final.AddRange(JoinArgs(inst.Mc, joinServer.Trim()));
 
         var psi = new ProcessStartInfo(javaPath)
         {
